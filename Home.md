@@ -32,3 +32,27 @@ def compare_csv_to_array(csv_response, array_of_objects):
 # call the function
 result = compare_csv_to_array(csv_response, array_of_objects)
 print(result) # True
+
+
+
+import axios from 'axios';
+
+async function callSoapEndpoint() {
+  const soapRequest = `
+    <soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+      <soap:Header/>
+      <soap:Body>
+        <!-- Your SOAP Request Body -->
+      </soap:Body>
+    </soap:Envelope>
+  `;
+
+  const response = await axios.post('http://example.com/soap', soapRequest, {
+    headers: {
+      'Content-Type': 'text/xml',
+      'SOAPAction': 'your-soap-action'
+    }
+  });
+
+  console.log(response.data);
+}
