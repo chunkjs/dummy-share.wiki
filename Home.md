@@ -56,3 +56,14 @@ async function callSoapEndpoint() {
 
   console.log(response.data);
 }
+
+
+
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <GetWeather xmlns="http://example.com/weather">
+      <City>Seattle</City>
+    </GetWeather>
+  </soap:Body>
+</soap:Envelope>
+
